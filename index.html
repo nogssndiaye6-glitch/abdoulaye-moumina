@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Save the Date — Abdoulaye Soumare &amp; Sokhna Moomi</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Polices Éditoriales Minimalism Brown -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@300;400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet">
+    <!-- Icônes Lucide -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Tone.js en secours si aucun fichier MP3 n'est renseigné -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cream: '#F8F5F0',
+                        taupe: {
+                            50: '#FCFBF9',
+                            100: '#F1ECE4',
+                            200: '#E5DDD2',
+                            300: '#D4C7B8',
+                        },
+                        espresso: {
+                            900: '#35271F',
+                            700: '#564337',
+                            500: '#7B6557',
+                        },
+                        mocha: {
+                            400: '#B0927A',
+                            500: '#8F6E57',
+                            600: '#725541',
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['"Montserrat"', 'sans-serif'],
+                        script: ['"Pinyon Script"', 'cursive'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #E7E0D5;
+            background-image:
+                radial-gradient(circle at 50% 0%, rgba(176, 146, 122, 0.22), transparent 60%),
+                radial-gradient(circle at 50% 100%, rgba(114, 85, 65, 0.14), transparent 60%);
+            color: #35271F;
+        }
+
+        /* Feuille éditoriale papier coton chaud */
+        .editorial-sheet {
+            background-color: #F8F5F0;
+            background-image:
+                radial-gradient(rgba(143, 110, 87, 0.05) 1px, transparent 0),
+                linear-gradient(180deg, rgba(255, 255, 255, 0.45) 0%, rgba(241, 236, 228, 0.35) 100%);
+            background-size: 20px 20px, 100% 100%;
+            box-shadow:
+                0 35px 90px -25px rgba(53, 39, 31, 0.22),
+                0 0 0 1px rgba(176, 146, 122, 0.28);
+        }
+
+        /* Cadre intérieur subtil de page */
+        .editorial-inner-border {
+            position: relative;
+        }
+        .editorial-inner-border::before {
+            content: "";
+            position: absolute;
+            inset: 12px;
+            border: 1px solid rgba(176, 146, 122, 0.25);
+            border-radius: 1.5rem;
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        /* Cadre arche Minimalism Brown */
+        .arch-frame {
+            border-radius: 9999px 9999px 1.25rem 1.25rem;
+        }
+
+        /* Cartes vitrées douces */
+        .luxury-card {
+            background: linear-gradient(180deg, #FCFBF9 0%, #F5F0E8 100%);
+            border: 1px solid rgba(212, 199, 184, 0.85);
+            box-shadow: 0 14px 34px -16px rgba(53, 39, 31, 0.14);
+        }
+
+        /* Séparateur ornemental */
+        .ornament-divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+        }
+        .ornament-divider::before,
+        .ornament-divider::after {
+            content: "";
+            height: 1px;
+            width: 2.5rem;
+            background: linear-gradient(90deg, transparent, #B0927A, transparent);
+        }
+
+        /* Animation douce de rotation disque musique */
+        @keyframes spinSlow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .animate-spin-slow {
+            animation: spinSlow 9s linear infinite;
+        }
+
+        /* Révélation douce au défilement */
+        .reveal {
+            opacity: 0;
+            transform: translateY(18px);
+            transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        /* ===================== ANIMATIONS D'OUVERTURE ===================== */
+        .intro-screen, .petals { display: none; }
+
+        @media (prefers-reduced-motion: no-preference) {
+            /* Écran d'ouverture : les initiales, puis le voile s'efface */
+            .intro-screen {
+                display: flex; position: fixed; inset: 0; z-index: 100;
+                flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+                background: #35271F; color: #F8F5F0; pointer-events: none;
+                animation: introOut .9s 2.4s ease-in forwards;
+            }
+            .intro-screen strong { font: 400 4.5rem 'Pinyon Script', cursive; animation: rise 1.2s .2s ease-out both; }
+            .intro-screen span { font: 500 11px 'Montserrat', sans-serif; letter-spacing: .42em; text-transform: uppercase; color: #D4C7B8; animation: rise 1s .9s ease-out both; }
+
+            /* Couverture : chaque élément arrive l'un après l'autre */
+            #couverture > div:first-child   { animation: rise 1s 2.8s ease-out both; }
+            #couverture > div:nth-child(2)  { animation: openArch 1.6s 3.1s cubic-bezier(.22,1,.36,1) both; }
+            #couverture h1 span             { animation: rise 1s 4.1s ease-out both; }
+            #couverture h1 span:nth-child(2){ animation-delay: 4.5s; }
+            #couverture h1 span:nth-child(3){ animation-delay: 4.9s; }
+            #couverture h1 + div            { animation: rise 1s 5.4s ease-out both; }
+
+            /* Pétales qui tombent */
+            .petals { display: block; position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 45; }
+            .petals i { position: absolute; top: 0; width: 12px; height: 16px; background: #B0927A; border-radius: 80% 0 80% 0; opacity: 0; animation: fall 7s linear both; }
+        }
+
+        @keyframes introOut { to { opacity: 0; visibility: hidden; } }
+        @keyframes rise { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
+        @keyframes openArch { from { opacity: 0; clip-path: inset(100% -20px -20px -20px); } to { opacity: 1; clip-path: inset(-20px -20px -20px -20px); } }
+        @keyframes fall {
+            0% { opacity: 0; transform: translate(0, -5vh) rotate(0); }
+            10%, 80% { opacity: .8; }
+            100% { opacity: 0; transform: translate(45px, 105vh) rotate(420deg); }
+        }
+        
+        @media print { .intro-screen, .petals { display: none !important; } }
+
+        @media print {
+            body { background: #F8F5F0 !important; }
+            .no-print { display: none !important; }
+            .editorial-sheet { box-shadow: none !important; max-width: 100% !important; margin: 0 !important; }
+            .editorial-inner-border::before { display: none !important; }
+            .reveal { opacity: 1 !important; transform: none !important; }
+        }
+    </style>
+</head>
+<body class="font-sans text-espresso-900 antialiased min-h-screen selection:bg-mocha-500/20">
+    <!-- ===================== ENTRÉE AVEC LA PHOTO DU COUPLE ===================== -->
+<style>
+    #porte { position: fixed; inset: 0; z-index: 110; overflow: hidden; background: #35271F; color: #F8F5F0; text-align: center; transition: opacity 1.1s ease, transform 1.1s ease, visibility 1.1s; }
+    #porte[hidden] { display: none; }
+    #porte.ouverte { opacity: 0; transform: scale(1.12); visibility: hidden; pointer-events: none; }
+    /* Photo du couple : changez le nom du fichier ici */
+    #porte .photo { position: absolute; inset: 0; background: #35271F url("EN HAUT.jpg") center / cover no-repeat; animation: zoomLent 14s ease-out both; }
+    #porte .voile { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(35,24,17,.55) 0%, rgba(35,24,17,.15) 35%, rgba(35,24,17,.6) 65%, rgba(35,24,17,.94) 100%); }
+    #porte .cadre { position: absolute; inset: 14px; border: 1px solid rgba(227,201,166,.75); border-radius: 999px 999px 18px 18px; pointer-events: none; animation: apparait 1.6s .3s ease-out both; }
+    #porte .contenu { position: relative; height: 100%; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding: 60px 30px 56px; }
+    #porte .haut { font: 500 11px 'Montserrat', sans-serif; letter-spacing: .45em; text-transform: uppercase; margin: 0 0 auto; animation: monte 1s .6s ease-out both; }
+    #porte .nom { font: 400 clamp(2.6rem, 12vw, 4.2rem)/1.1 'Pinyon Script', cursive; text-shadow: 0 2px 14px rgba(0,0,0,.45); animation: monte 1.2s 1s ease-out both; }
+    #porte .et { font: italic 1.5rem 'Cormorant Garamond', serif; color: #E3C9A6; animation: monte 1s 1.3s ease-out both; }
+    #porte .nom + .et + .nom { animation-delay: 1.6s; }
+    #porte .date { font: 500 13px 'Montserrat', sans-serif; letter-spacing: .35em; margin: 18px 0 26px; padding: 10px 0; border-top: 1px solid #B0927A; border-bottom: 1px solid #B0927A; animation: monte 1s 2.1s ease-out both; }
+    #porte button { font: 600 12px 'Montserrat', sans-serif; letter-spacing: .2em; text-transform: uppercase; background: #F8F5F0; color: #35271F; border: 0; border-radius: 999px; padding: 17px 30px; cursor: pointer; animation: monte 1s 2.6s ease-out both, pulse 2.4s 3.8s infinite; }
+
+    @keyframes zoomLent { from { transform: scale(1.18); } to { transform: scale(1); } }
+    @keyframes apparait { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes monte { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+    @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(248,245,240,.55); } 70%, 100% { box-shadow: 0 0 0 16px rgba(248,245,240,0); } }
+
+    /* Les animations de la page attendent le clic */
+    html.attente #couverture *, html.attente .petals i { animation-play-state: paused !important; }
+
+    @media (prefers-reduced-motion: reduce) { #porte, #porte * { animation: none !important; transition: none !important; } }
+    @media print { #porte { display: none !important; } }
+</style>
+
+<div id="porte" hidden>
+    <div class="photo" role="img" aria-label="Abdoulaye et Sokhna"></div>
+    <div class="voile"></div>
+    <div class="cadre"></div>
+    <div class="contenu">
+        <p class="haut">Save the date</p>
+        <div class="nom">Abdoulaye</div>
+        <div class="et">&amp;</div>
+        <div class="nom">Sokhna</div>
+        <div class="date">26 . 12 . 2026</div>
+        <button type="button" id="ouvrir">Ouvrir l'invitation</button>
+    </div>
+</div>
+
+<script>
+(function () {
+    const porte = document.getElementById("porte");
+    porte.hidden = false;
+    document.documentElement.classList.add("attente");
+
+    document.getElementById("ouvrir").addEventListener("click", () => {
+        porte.classList.add("ouverte");
+        document.documentElement.classList.remove("attente");
+        setTimeout(() => { porte.hidden = true; }, 1200);
+
+        const audio = document.getElementById("bg-music");
+        if (!audio) return;
+        audio.play().then(() => {
+            if (typeof isMusicPlaying !== "undefined") isMusicPlaying = true;
+            const label = document.getElementById("music-label");
+            const disc = document.getElementById("music-disc");
+            if (label) label.textContent = "Pause";
+            if (disc) disc.classList.add("animate-spin-slow");
+        }).catch(() => {});
+    });
+})();
+</script>
+<div class="intro-screen" aria-hidden="true">
+    <strong>A &amp; M</strong>
+    <span>Save the date</span>
+</div>
+<div class="petals" aria-hidden="true">
+    <i style="left:6%;animation-delay:2.8s"></i>
+    <i style="left:17%;animation-delay:4.2s"></i>
+    <i style="left:28%;animation-delay:3.4s"></i>
+    <i style="left:40%;animation-delay:5s"></i>
+    <i style="left:51%;animation-delay:3s"></i>
+    <i style="left:62%;animation-delay:4.6s"></i>
+    <i style="left:72%;animation-delay:3.7s"></i>
+    <i style="left:81%;animation-delay:5.4s"></i>
+    <i style="left:91%;animation-delay:3.2s"></i>
+    <i style="left:35%;animation-delay:6s"></i>
+</div>
+    <!-- Fichier audio personnalisé : remplacez "votre-musique.mp3" par votre propre fichier ou URL audio -->
+    <audio id="bg-music" loop preload="auto">
+    <source src="./musique.mp3" type="audio/mpeg">
+</audio>
+
+    <!-- Toast de notification discret -->
+    <div id="toast" class="no-print fixed bottom-20 sm:bottom-8 left-1/2 -translate-x-1/2 z-50 transition-all duration-300 translate-y-20 opacity-0 pointer-events-none">
+        <div class="bg-espresso-900 text-cream px-5 py-2.5 rounded-full shadow-xl text-xs font-medium flex items-center gap-2 border border-mocha-500/40">
+            <i data-lucide="check" class="w-4 h-4 text-mocha-400"></i>
+            <span id="toast-text">Action effectuée</span>
+        </div>
+    </div>
+
+    <!-- Lecteur Musique Ambiante Flottant -->
+    <div class="no-print fixed top-4 right-4 sm:top-6 sm:right-6 z-40">
+        <button type="button" id="music-toggle-btn" onclick="toggleAmbientMusic()" aria-label="Activer ou couper la musique" class="bg-taupe-50/90 hover:bg-taupe-50 backdrop-blur-md text-espresso-900 border border-taupe-300/90 px-4 py-2 rounded-full text-[11px] font-medium shadow-md flex items-center gap-2.5 transition-all hover:scale-[1.02]">
+            <span id="music-disc" class="w-6 h-6 rounded-full bg-espresso-900 text-cream flex items-center justify-center shadow-xs">
+                <i data-lucide="music" class="w-3 h-3"></i>
+            </span>
+            <span id="music-label" class="tracking-[0.2em] uppercase text-[10px]">Musique</span>
+        </button>
+    </div>
+
+    <!-- Navigation Rapide Éditoriale -->
+    <nav aria-label="Navigation du faire-part" class="no-print fixed bottom-4 left-1/2 -translate-x-1/2 z-30 bg-taupe-50/95 backdrop-blur-md border border-taupe-300/90 px-6 py-2.5 rounded-full shadow-lg flex items-center gap-5 sm:gap-7 text-[10px] uppercase tracking-[0.2em] text-espresso-700">
+        <a href="#couverture" class="hover:text-espresso-900 transition-colors">Accueil</a>
+        <a href="#calendrier" class="hover:text-espresso-900 transition-colors">Date</a>
+        <a href="#galerie" class="hover:text-espresso-900 transition-colors">Galerie</a>
+        <a href="#localisation" class="hover:text-espresso-900 font-semibold text-mocha-600 transition-colors">Lieu</a>
+    </nav>
+
+    <!-- Conteneur Éditorial Central -->
+    <main class="editorial-sheet editorial-inner-border w-full max-w-[33rem] mx-auto min-h-screen pb-24 sm:my-8 sm:rounded-[2rem] overflow-hidden">
+
+        <!-- =========================================================
+             1. SECTION COUVERTURE ÉDITORIALE "SAVE THE DATE"
+             ========================================================= -->
+        <section id="couverture" class="relative px-6 pt-16 pb-12 sm:px-10 sm:pt-20 sm:pb-14 text-center border-b border-taupe-200/80">
+            <!-- Monogramme & Mention Save the Date -->
+            <div class="mb-7">
+                <p class="text-[10px] uppercase tracking-[0.42em] text-mocha-500 font-medium mb-2.5">
+                    Save The Date
+                </p>
+                <div class="ornament-divider text-espresso-700">
+                    <span class="font-serif italic text-2xl tracking-widest text-mocha-600">A &amp; M</span>
+                </div>
+            </div>
+
+            <!-- Arche Portrait Éditoriale Minimalism Brown -->
+            <div class="relative max-w-[17.5rem] sm:max-w-[19.5rem] mx-auto mb-9">
+                <!-- Double filet d'arche décalé -->
+                <div class="absolute -inset-3 arch-frame border border-mocha-400/50 pointer-events-none"></div>
+                <div class="arch-frame overflow-hidden bg-taupe-100 aspect-[3/4] relative border border-taupe-300/80 shadow-md">
+                    <img id="view-cover-img"
+                         src="EN HAUT.jpg"
+                         alt="Portrait de mariage Abdoulaye Soumaré et Sokhna Moomi"
+                         onerror="this.classList.add('hidden'); document.getElementById('cover-illustration-fallback').classList.remove('hidden');"
+                         class="w-full h-full object-cover object-center sepia-[.12] contrast-[.98] hover:scale-[1.03] transition-transform duration-1000">
+
+                    <!-- Illustration minimaliste line-art si image indisponible -->
+                    <div id="cover-illustration-fallback" class="hidden w-full h-full bg-taupe-100 flex flex-col items-center justify-center p-6 text-mocha-500">
+                        <svg class="w-40 h-52 text-mocha-500" viewBox="0 0 180 230" fill="none" aria-hidden="true">
+                            <path d="M90 25C52 25 25 56 25 96V205H155V96C155 56 128 25 90 25Z" stroke="currentColor" stroke-width="0.9" stroke-opacity="0.45"/>
+                            <path d="M90 195C90 145 72 105 46 82" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/>
+                            <path d="M90 195C90 140 112 98 136 78" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/>
+                            <path d="M68 122C54 120 46 111 49 103C58 105 66 113 68 122Z" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="0.9"/>
+                            <path d="M111 118C125 115 133 106 130 98C121 100 113 109 111 118Z" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="0.9"/>
+                            <circle cx="90" cy="64" r="16" stroke="currentColor" stroke-width="0.9" stroke-dasharray="2 3"/>
+                            <text x="90" y="68" text-anchor="middle" fill="currentColor" font-family="Cormorant Garamond, serif" font-size="13" font-style="italic">A &amp; S</text>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Noms des Mariés (Abdoulaye Soumare en premier, puis Soxna Moumy) -->
+            <h1 class="font-serif text-[2.55rem] sm:text-[3.1rem] font-normal text-espresso-900 leading-[1.06] tracking-tight">
+                <span class="block">Abdoulaye Soumaré</span>
+                <span class="block font-script text-4xl sm:text-5xl text-mocha-500 my-1 font-normal">&amp;</span>
+                <span class="block">Sokhna Moomi</span>
+            </h1>
+
+            <!-- Date & Lieu Résumé en Bas de Couverture -->
+            <div class="mt-8 pt-5 border-t border-taupe-200 max-w-xs mx-auto">
+                <p class="text-xs uppercase tracking-[0.32em] text-espresso-900 font-medium">
+                    26 . 12 . 2026
+                </p>
+                <p class="font-serif italic text-lg text-mocha-500 mt-1">
+                    Almadie 2 — Rufisque, Sénégal
+                </p>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             2. MOT D'INVITATION & CITATION ÉDITORIALE
+             ========================================================= -->
+        <section class="reveal px-6 py-12 sm:px-10 text-center bg-taupe-100/50 border-b border-taupe-200/80">
+            <p class="text-[10px] uppercase tracking-[0.35em] text-mocha-500 font-medium mb-4">
+                L'Invitation
+            </p>
+            <blockquote class="font-serif italic text-2xl sm:text-[1.7rem] text-espresso-900 leading-relaxed max-w-md mx-auto">
+                « Deux âmes, un même chemin. »
+            </blockquote>
+            <p class="text-xs sm:text-[13.5px] text-espresso-700 leading-relaxed max-w-sm mx-auto mt-4 font-normal">
+Il y a des rencontres qui changent une vie. La nôtre nous a appris que l’amour, c’est se choisir chaque jour, avec tendresse, patience et respect.
+
+Aujourd’hui, nous avons décidé d’unir nos chemins et d’écrire ensemble la plus belle page de notre histoire.
+
+Nous sommes heureux de vous inviter à notre mariage. Venez partager notre joie et nous accompagner de vos prières.            </p>
+        </section>
+
+        <!-- =========================================================
+             3. CALENDRIER MENSUEL MINIMALISTE & COMPTE À REBOURS
+             ========================================================= -->
+        <section id="calendrier" class="reveal px-6 py-12 sm:px-10 text-center border-b border-taupe-200/80">
+            <p class="text-[10px] uppercase tracking-[0.35em] text-mocha-500 font-medium mb-2">
+                Notez la Date
+            </p>
+            <h2 class="font-serif text-2xl sm:text-3xl text-espresso-900 capitalize mb-6">
+                Samedi 26 Décembre 2026
+            </h2>
+
+            <!-- Grille Calendrier Mensuel Éditorial -->
+            <div class="luxury-card rounded-2xl p-5 sm:p-6 max-w-sm mx-auto">
+                <div class="flex items-center justify-between pb-3.5 mb-3.5 border-b border-taupe-200">
+                    <span class="font-serif italic text-xl text-espresso-900">Décembre 2026</span>
+                    <span class="text-[10px] uppercase tracking-[0.2em] text-mocha-600 bg-taupe-100 border border-taupe-200 px-3 py-1 rounded-full font-medium">16h00</span>
+                </div>
+
+                <!-- Jours de la semaine -->
+                <div class="grid grid-cols-7 gap-1 text-[10px] uppercase tracking-wider text-mocha-500 font-medium mb-2">
+                    <span>Lun</span><span>Mar</span><span>Mer</span><span>Jeu</span><span>Ven</span><span>Sam</span><span>Dim</span>
+                </div>
+
+                <!-- Jours du mois générés dynamiquement -->
+                <div id="calendar-days-grid" class="grid grid-cols-7 gap-y-1.5 gap-x-1 text-xs text-espresso-700 items-center justify-items-center">
+                </div>
+            </div>
+
+            <!-- Compte à Rebours Épuré -->
+            <div class="grid grid-cols-4 gap-2.5 max-w-sm mx-auto mt-6">
+                <div class="luxury-card rounded-xl py-3.5 px-2">
+                    <span id="cd-days" class="block font-serif text-2xl sm:text-[1.75rem] text-espresso-900 leading-none">--</span>
+                    <span class="text-[9px] uppercase tracking-[0.2em] text-mocha-500 mt-1.5 block">Jours</span>
+                </div>
+                <div class="luxury-card rounded-xl py-3.5 px-2">
+                    <span id="cd-hours" class="block font-serif text-2xl sm:text-[1.75rem] text-espresso-900 leading-none">--</span>
+                    <span class="text-[9px] uppercase tracking-[0.2em] text-mocha-500 mt-1.5 block">Heures</span>
+                </div>
+                <div class="luxury-card rounded-xl py-3.5 px-2">
+                    <span id="cd-mins" class="block font-serif text-2xl sm:text-[1.75rem] text-espresso-900 leading-none">--</span>
+                    <span class="text-[9px] uppercase tracking-[0.2em] text-mocha-500 mt-1.5 block">Min</span>
+                </div>
+                <div class="luxury-card rounded-xl py-3.5 px-2">
+                    <span id="cd-secs" class="block font-serif text-2xl sm:text-[1.75rem] text-espresso-900 leading-none">--</span>
+                    <span class="text-[9px] uppercase tracking-[0.2em] text-mocha-500 mt-1.5 block">Sec</span>
+                </div>
+            </div>
+
+            <!-- Bouton Ajout Agenda .ics -->
+            <div class="no-print mt-6">
+                <button type="button" onclick="downloadICS()" class="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.18em] font-medium text-espresso-900 bg-taupe-100 hover:bg-taupe-200 border border-taupe-300 px-5 py-2.5 rounded-full transition-all shadow-2xs">
+                    <i data-lucide="calendar-plus" class="w-3.5 h-3.5 text-mocha-600"></i>
+                    <span>Ajouter à mon agenda</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             4. GALERIE PHOTO PORTRAIT / COUPLE MINIMALISTE
+             ========================================================= -->
+        <section id="galerie" class="reveal px-6 py-12 sm:px-10 border-b border-taupe-200/80 bg-taupe-100/35">
+            <div class="text-center mb-7">
+                <p class="text-[10px] uppercase tracking-[0.35em] text-mocha-500 font-medium mb-1.5">
+                    Instants Choisis
+                </p>
+                <h2 class="font-serif text-2xl sm:text-3xl text-espresso-900">
+                    Notre Amour en Images
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3.5 sm:gap-4">
+                <!-- Photo 1 -->
+                <figure class="group relative overflow-hidden rounded-2xl border border-taupe-300/70 bg-taupe-100 aspect-[3/4] shadow-sm">
+                    <img src="1.jpg"
+                         alt="Instant couple 1"
+                         onerror="this.src='https://placehold.co/600x800/EFEAE2/8C6D58?text=A+%26+S'"
+                         class="w-full h-full object-cover sepia-[.12] group-hover:scale-105 transition-transform duration-700">
+                </figure>
+
+                <!-- Photo 2 (légèrement décalée style éditorial) -->
+                <figure class="group relative overflow-hidden rounded-2xl border border-taupe-300/70 bg-taupe-100 aspect-[3/4] sm:translate-y-4 shadow-sm">
+                    <img src="2.jpg"
+                         alt="Instant couple 2"
+                         onerror="this.src='https://placehold.co/600x800/EFEAE2/8C6D58?text=Save+The+Date'"
+                         class="w-full h-full object-cover sepia-[.12] group-hover:scale-105 transition-transform duration-700">
+                </figure>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             5. LIEU & LOCALISATION GOOGLE MAPS COMPLÈTE
+             ========================================================= -->
+        <section id="localisation" class="reveal px-6 py-12 sm:px-10 bg-taupe-100/50">
+            <div class="text-center mb-6">
+                <p class="text-[10px] uppercase tracking-[0.35em] text-mocha-500 font-medium mb-1.5">
+                    Accès &amp; Itinéraire
+                </p>
+                <h2 class="font-serif text-2xl sm:text-3xl text-espresso-900">
+                    Lieu du mariage
+                </h2>
+            </div>
+
+            <div class="luxury-card rounded-3xl p-6 sm:p-7 text-center">
+                <div class="w-12 h-12 rounded-full bg-taupe-100 border border-mocha-400/50 flex items-center justify-center mx-auto mb-3.5 text-mocha-600 shadow-2xs">
+                    <i data-lucide="map-pin" class="w-5 h-5"></i>
+                </div>
+
+                <h3 class="font-serif text-2xl font-medium text-espresso-900">
+                    Cite Sir, Almadie 2
+                </h3>
+                <p class="text-xs sm:text-sm text-espresso-700 mt-1.5 mb-6 leading-relaxed max-w-xs mx-auto">
+                    Sortie 9 peage, Almadie 2 / Rufisque, Sénégal
+                </p>
+
+                <!-- Bouton Principal Itinéraire Google Maps -->
+                <a href="https://www.google.com/maps/place/14%C2%B044'52.7%22N+17%C2%B016'29.6%22W/@14.7479658,-17.2774544,17z/data=!3m1!4b1!4m4!3m3!8m2!3d14.7479658!4d-17.2748795?hl=fr&entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer" class="no-print w-full bg-espresso-900 hover:bg-espresso-700 text-cream font-medium text-xs uppercase tracking-[0.18em] py-4 px-5 rounded-2xl shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2.5">
+                    <i data-lucide="navigation" class="w-4 h-4 text-mocha-400 shrink-0"></i>
+                    <span>Itinéraire Google Maps</span>
+                    <i data-lucide="external-link" class="w-3.5 h-3.5 text-mocha-400 shrink-0"></i>
+                </a>
+
+                <!-- Boutons Secondaires : Copier l'adresse & Carte interactive repliable -->
+                <div class="no-print mt-3.5 flex flex-wrap items-center justify-center gap-2">
+                    <button type="button" onclick="copyAddress()" class="inline-flex items-center gap-1.5 text-[11px] font-medium text-espresso-700 hover:text-espresso-900 py-2 px-3.5 rounded-xl bg-taupe-100 hover:bg-taupe-200 border border-taupe-300/80 transition-colors">
+                        <i data-lucide="copy" class="w-3.5 h-3.5 text-mocha-600"></i>
+                        <span>Copier l'adresse</span>
+                    </button>
+
+                    <button type="button" onclick="toggleMapPreview()" class="inline-flex items-center gap-1.5 text-[11px] font-medium text-espresso-700 hover:text-espresso-900 py-2 px-3.5 rounded-xl bg-taupe-100 hover:bg-taupe-200 border border-taupe-300/80 transition-colors">
+                        <i data-lucide="map" class="w-3.5 h-3.5 text-mocha-600"></i>
+                        <span id="toggle-map-label">Afficher la carte</span>
+                    </button>
+                </div>
+
+                <!-- Aperçu Carte Google Maps Interactif Repliable -->
+                <div id="map-preview-box" class="no-print hidden mt-4 rounded-2xl overflow-hidden border border-taupe-300 bg-taupe-100 shadow-inner">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d4861.262225196357!2d-17.279268441414203!3d14.747236306243943!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMTTCsDQ0JzUyLjciTiAxN8KwMTYnMjkuNiJX!5e0!3m2!1sfr!2ssn!4v1795687934500!5m2!1sfr!2ssn" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>                </div>
+            </div>
+            <!-- Bloc 2 : Localisation de la Mosquée -->
+<div class="luxury-card rounded-3xl p-6 sm:p-7 text-center mt-6">
+    <div class="w-12 h-12 rounded-full bg-taupe-100 border border-mocha-400/50 flex items-center justify-center mx-auto mb-3.5 text-mocha-600 shadow-2xs">
+        <i data-lucide="landmark" class="w-5 h-5"></i>
+    </div>
+
+    <span class="text-[10px] uppercase tracking-[0.28em] text-mocha-500 font-medium block mb-1">
+        Cérémonie Religieuse
+    </span>
+    <h3 class="font-serif text-2xl font-medium text-espresso-900">
+        Grande Mosquée cite Sir
+    </h3>
+    <p class="text-xs sm:text-sm text-espresso-700 mt-1.5 mb-6 leading-relaxed max-w-xs mx-auto">
+        Sortie 9 peage, Almadie 2 / Rufisque, Sénégal
+    </p>
+
+    <!-- Bouton Itinéraire Google Maps Mosquée -->
+    <a href="https://maps.app.goo.gl/xpPVxSmRZaaW2ADS9?g_st=ig" target="_blank" rel="noopener noreferrer" class="no-print w-full bg-espresso-900 hover:bg-espresso-700 text-cream font-medium text-xs uppercase tracking-[0.18em] py-4 px-5 rounded-2xl shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2.5">
+        <i data-lucide="navigation" class="w-4 h-4 text-mocha-400 shrink-0"></i>
+        <span>Itinéraire Mosquée </span>
+        <i data-lucide="external-link" class="w-3.5 h-3.5 text-mocha-400 shrink-0"></i>
+    </a>
+
+    <!-- Boutons Secondaires : Copier l'adresse & Carte interactive repliable -->
+    <div class="no-print mt-3.5 flex flex-wrap items-center justify-center gap-2">
+        <button type="button" onclick="copyMosqueAddress()" class="inline-flex items-center gap-1.5 text-[11px] font-medium text-espresso-700 hover:text-espresso-900 py-2 px-3.5 rounded-xl bg-taupe-100 hover:bg-taupe-200 border border-taupe-300/80 transition-colors">
+            <i data-lucide="copy" class="w-3.5 h-3.5 text-mocha-600"></i>
+            <span>Copier l'adresse</span>
+        </button>
+
+        <button type="button" onclick="toggleMosqueMapPreview()" class="inline-flex items-center gap-1.5 text-[11px] font-medium text-espresso-700 hover:text-espresso-900 py-2 px-3.5 rounded-xl bg-taupe-100 hover:bg-taupe-200 border border-taupe-300/80 transition-colors">
+            <i data-lucide="map" class="w-3.5 h-3.5 text-mocha-600"></i>
+            <span id="toggle-mosque-map-label">Afficher la carte</span>
+        </button>
+    </div>
+
+    <!-- Aperçu Carte Google Maps Mosquée Repliable -->
+    <div id="mosque-map-preview-box" class="no-print hidden mt-4 rounded-2xl overflow-hidden border border-taupe-300 bg-taupe-100 shadow-inner">
+        <iframe title="Carte interactive Google Maps de la mosquée" class="w-full h-56 border-0" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.app.goo.gl/xpPVxSmRZaaW2ADS9?g_st=ig"></iframe>
+    </div>
+</div>
+
+            <!-- Signature Éditoriale de Fin -->
+            <footer class="mt-12 text-center">
+                <p class="font-script text-4xl sm:text-[2.6rem] text-mocha-500">
+                    Abdoulaye &amp; Moumina
+                </p>
+                <p class="text-[10px] uppercase tracking-[0.34em] text-espresso-500 mt-2">
+                    Avec tout notre amour
+                </p>
+                <button type="button" onclick="window.print()" class="no-print mt-5 inline-flex items-center gap-1.5 text-[11px] text-espresso-700 hover:text-espresso-900 px-4 py-1.5 rounded-full border border-taupe-300 bg-taupe-50/80 hover:bg-taupe-100 transition-colors">
+                    <i data-lucide="printer" class="w-3.5 h-3.5 text-mocha-600"></i>
+                    
+                </button>
+            </footer>
+        </section>
+    </main>
+
+    <script>
+        const WEDDING = {
+            p1: "Abdoulaye Soumaré",
+            p2: "Sokhna Moomi",
+            date: "2026-12-26",
+            time: "16:00",
+            venue: "Cite sir, Almadie 2",
+            address: "Sortie 9 peage, Almadie 2 / Rufisque, Sénégal",
+            description: "Abdoulaye et Sokhna Moomi ont l'immense joie de vous convier à la célébration de leur mariage."
+        };
+
+        let synth = null;
+        let musicLoop = null;
+        let isMusicPlaying = false;
+
+        function showToast(msg) {
+            const toast = document.getElementById("toast");
+            const toastText = document.getElementById("toast-text");
+            if (!toast || !toastText) return;
+            toastText.textContent = msg;
+            toast.classList.remove("translate-y-20", "opacity-0", "pointer-events-none");
+            toast.classList.add("translate-y-0", "opacity-100");
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => {
+                toast.classList.add("translate-y-20", "opacity-0", "pointer-events-none");
+                toast.classList.remove("translate-y-0", "opacity-100");
+            }, 2600);
+        }
+
+        function renderCalendar(year, monthIndex, targetDay) {
+            const grid = document.getElementById("calendar-days-grid");
+            if (!grid) return;
+
+            const monthDate = new Date(year, monthIndex, 1);
+            const firstDayMondayBased = (monthDate.getDay() + 6) % 7;
+            const daysInMonth = new Date(year, monthIndex + 1, 0).getDate();
+
+            let html = "";
+            for (let i = 0; i < firstDayMondayBased; i++) {
+                html += `<span class="w-8 h-8"></span>`;
+            }
+
+            for (let day = 1; day <= daysInMonth; day++) {
+                if (day === targetDay) {
+                    html += `<span class="w-8 h-8 rounded-full bg-espresso-900 text-cream font-medium flex items-center justify-center shadow-sm ring-2 ring-mocha-400/50">${day}</span>`;
+                } else {
+                    html += `<span class="w-8 h-8 rounded-full flex items-center justify-center text-espresso-700">${day}</span>`;
+                }
+            }
+            grid.innerHTML = html;
+        }
+
+        function startCountdown() {
+            const [y, m, d] = WEDDING.date.split("-").map(Number);
+            const [hh, mm] = WEDDING.time.split(":").map(Number);
+            const targetTime = new Date(y, m - 1, d, hh, mm, 0).getTime();
+
+            function tick() {
+                const diff = Math.max(0, targetTime - Date.now());
+                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+                const mins = Math.floor((diff / (1000 * 60)) % 60);
+                const secs = Math.floor((diff / 1000) % 60);
+
+                document.getElementById("cd-days").textContent = String(days).padStart(2, "0");
+                document.getElementById("cd-hours").textContent = String(hours).padStart(2, "0");
+                document.getElementById("cd-mins").textContent = String(mins).padStart(2, "0");
+                document.getElementById("cd-secs").textContent = String(secs).padStart(2, "0");
+            }
+
+            tick();
+            setInterval(tick, 1000);
+        }
+
+        function copyAddress() {
+            const fullText = `${WEDDING.venue} — ${WEDDING.address}`;
+            navigator.clipboard?.writeText(fullText).then(() => {
+                showToast("Adresse copiée");
+            }).catch(() => {
+                showToast(fullText);
+            });
+        }
+
+        function toggleMapPreview() {
+            const box = document.getElementById("map-preview-box");
+            const label = document.getElementById("toggle-map-label");
+            const isHidden = box.classList.contains("hidden");
+            box.classList.toggle("hidden", !isHidden);
+            label.textContent = isHidden ? "Masquer la carte" : "Afficher la carte";
+        }
+
+        function downloadICS() {
+            const [y, m, d] = WEDDING.date.split("-");
+            const [hh, mm] = WEDDING.time.split(":");
+            const startStamp = `${y}${m}${d}T${hh}${mm}00`;
+            const endHour = String((Number(hh) + 4) % 24).padStart(2, "0");
+            const endStamp = `${y}${m}${d}T${endHour}${mm}00`;
+
+            const icsContent = [
+                "BEGIN:VCALENDAR",
+                "VERSION:2.0",
+                "PRODID:-//Save The Date//FR",
+                "BEGIN:VEVENT",
+                `DTSTART:${startStamp}`,
+                `DTEND:${endStamp}`,
+                `SUMMARY:Mariage — ${WEDDING.p1} & ${WEDDING.p2}`,
+                `LOCATION:${WEDDING.venue}, ${WEDDING.address}`,
+                `DESCRIPTION:${WEDDING.description}`,
+                "END:VEVENT",
+                "END:VCALENDAR"
+            ].join("\r\n");
+
+            const blob = new Blob([icsContent], { type: "text/calendar;charset=utf-8" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = "mariage-abdoulaye-sokhna-moomi.ics";
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast("Événement ajouté (.ics)");
+        }
+
+        async function toggleAmbientMusic() {
+            const disc = document.getElementById("music-disc");
+            const label = document.getElementById("music-label");
+            const audioEl = document.getElementById("bg-music");
+
+            if (!isMusicPlaying) {
+                try {
+                    // Tente d'abord de lire votre fichier MP3 personnalisé
+                    await audioEl.play();
+                    isMusicPlaying = true;
+                    disc.classList.add("animate-spin-slow");
+                    label.textContent = "Pause";
+                    showToast("Musique activée");
+                    return;
+                } catch (e) {
+                    // Si aucun fichier MP3 n'est présent, lance l'ambiance musicale douce
+                    if (typeof Tone !== "undefined") {
+                        await Tone.start();
+                        if (!synth) {
+                            synth = new Tone.PolySynth(Tone.Synth, {
+                                oscillator: { type: "sine" },
+                                envelope: { attack: 1.2, decay: 1.5, sustain: 0.6, release: 2.5 },
+                                volume: -16
+                            }).toDestination();
+                        }
+                        const chords = [
+                            ["C4", "E4", "G4", "B4"],
+                            ["A3", "C4", "E4", "G4"],
+                            ["F3", "A3", "C4", "E4"],
+                            ["G3", "B3", "D4", "F4"]
+                        ];
+                        let idx = 0;
+                        musicLoop = new Tone.Loop((time) => {
+                            synth.triggerAttackRelease(chords[idx % chords.length], "2n", time);
+                            idx++;
+                        }, "2m").start(0);
+                        Tone.Transport.start();
+                        isMusicPlaying = true;
+                        disc.classList.add("animate-spin-slow");
+                        label.textContent = "Pause";
+                        showToast("Ambiance musicale activée");
+                    }
+                }
+            } else {
+                audioEl.pause();
+                if (typeof Tone !== "undefined") {
+                    Tone.Transport.stop();
+                    if (musicLoop) {
+                        musicLoop.stop();
+                        musicLoop.dispose();
+                        musicLoop = null;
+                    }
+                }
+                isMusicPlaying = false;
+                disc.classList.remove("animate-spin-slow");
+                label.textContent = "Musique";
+                showToast("Musique en pause");
+            }
+        }
+        const MOSQUE = {
+    venue: "Nom de la Mosquée",
+    address: "https://maps.app.goo.gl/xpPVxSmRZaaW2ADS9?g_st=ig"
+};
+
+function copyMosqueAddress() {
+    const fullText = `${MOSQUE.venue} — ${MOSQUE.address}`;
+    navigator.clipboard?.writeText(fullText).then(() => {
+        showToast("https://maps.app.goo.gl/xpPVxSmRZaaW2ADS9?g_st=ig");
+    }).catch(() => {
+        showToast(fullText);
+    });
+}
+
+function toggleMosqueMapPreview() {
+    const box = document.getElementById("mosque-map-preview-box");
+    const label = document.getElementById("toggle-mosque-map-label");
+    const isHidden = box.classList.contains("hidden");
+    box.classList.toggle("hidden", !isHidden);
+    label.textContent = isHidden ? "Masquer la carte" : "Afficher la carte";
+}
+
+        function initRevealObserver() {
+            const els = document.querySelectorAll(".reveal");
+            if (!("IntersectionObserver" in window)) {
+                els.forEach((el) => el.classList.add("visible"));
+                return;
+            }
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("visible");
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.12 });
+            els.forEach((el) => observer.observe(el));
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            renderCalendar(2026, 11, 26); // Décembre 2026, jour 26
+            startCountdown();
+            initRevealObserver();
+            if (window.lucide) {
+                lucide.createIcons();
+            }
+        });
+    </script>
+</body>
+</html>
